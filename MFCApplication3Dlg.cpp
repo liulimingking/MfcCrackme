@@ -7,6 +7,7 @@
 #include "MFCApplication3.h"
 #include "MFCApplication3Dlg.h"
 #include "afxdialogex.h"
+#include <string>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -65,6 +66,7 @@ BEGIN_MESSAGE_MAP(CMFCApplication3Dlg, CDialogEx)
 	ON_WM_SYSCOMMAND()
 	ON_WM_PAINT()
 	ON_WM_QUERYDRAGICON()
+	ON_BN_CLICKED(1000, &CMFCApplication3Dlg::OnRunCrackMe)
 END_MESSAGE_MAP()
 
 
@@ -100,6 +102,17 @@ BOOL CMFCApplication3Dlg::OnInitDialog()
 	SetIcon(m_hIcon, FALSE);		// 设置小图标
 
 	// TODO: 在此添加额外的初始化代码
+
+	// 创建密码提示和输入框，以及按钮（ID 1000）
+	CRect labelRect(10, 20, 150, 46);
+	CStatic* pLabel = new CStatic();
+	pLabel->Create(L"Password:", WS_CHILD | WS_VISIBLE | SS_LEFT, labelRect, this);
+
+	CRect editRect(120, 18, 320, 46);
+	m_editPwd.Create(WS_CHILD | WS_VISIBLE | WS_BORDER | ES_LEFT, editRect, this, 1001);
+
+	CRect btnRect(10, 60, 150, 96);
+	m_btnRun.Create(L"Check Password", WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON, btnRect, this, 1000);
 
 	return TRUE;  // 除非将焦点设置到控件，否则返回 TRUE
 }
@@ -151,5 +164,18 @@ void CMFCApplication3Dlg::OnPaint()
 HCURSOR CMFCApplication3Dlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
+}
+
+void CMFCApplication3Dlg::OnRunCrackMe()
+{
+	CString s;
+	m_editPwd.GetWindowText(s);
+
+	const CString secret = L"opensesame";
+	if (s == secret) {
+		AfxMessageBox(L"Access Granted.", MB_OK | MB_ICONINFORMATION);
+	} else {
+		AfxMessageBox(L"Access Denied.", MB_OK | MB_ICONERROR);
+	}
 }
 

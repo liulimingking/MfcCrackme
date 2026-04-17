@@ -25,6 +25,12 @@ public:
 protected:
 	HICON m_hIcon;
 
+		CButton m_btnRun;
+		CEdit m_editPwd;
+
+		// Run CrackMe handler
+		afx_msg void OnRunCrackMe();
+
 	// 生成的消息映射函数
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
